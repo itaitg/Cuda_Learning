@@ -15,7 +15,8 @@ void GPUReduce(float* arr, float* partial, size_t N)
     int cacheIndex = threadIdx.x;
 
     float temp = 0;
-    while (tid < N) {
+    while (tid < N)
+    {
         temp += arr[tid];
         tid += blockDim.x * gridDim.x;
     }
@@ -24,7 +25,8 @@ void GPUReduce(float* arr, float* partial, size_t N)
     __syncthreads();
 
     int i = blockDim.x / 2;
-    while (i != 0) {
+    while (i != 0)
+    {
         if (cacheIndex < i)
             cache[cacheIndex] += cache[cacheIndex + i];
         __syncthreads();
